@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>⚡ CONTRA STRIKE: OVERLORD OPERATION ⚡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 📊 RETRO SCOREBOARD HUD -->
+    <div id="hud-topbar" style="display: none;">
+        <div class="hud-item">🌍 <span id="levelDisplay">STAGE 1 / 30</span></div>
+        <div class="hud-item">💚 VITALITY: <span id="healthDisplay">1000 HP</span></div>
+        <div class="hud-item">❤️ LIVES: <span id="livesDisplay">⭐⭐ RESPAWN READY</span></div>
+        <div class="hud-item">⚙️ TIER: <span id="difficultyBadge">HARD</span></div>
+        <div class="hud-item">🔫 WEAPON: <span id="wpnBadge">NORMAL RIFLE</span></div>
+        <div class="hud-item">🏆 SCORE: <span id="scoreDisplay">0000</span></div>
+    </div>
+
+    <!-- 🎮 CENTRALIZED GAME ARENA VIEWPORT FRAME -->
+    <div id="game-arena">
+        
+        <!-- 🕹️ PERSISTENT HIGH-VISIBILITY HUD RUNTIME ACTIONS -->
+        <div id="inGameControlsHUD" style="position: absolute; top: 20px; right: 20px; z-index: 90; display: none; gap: 10px;">
+            <button class="btn-menu btn-resume" style="padding: 10px 15px; font-size: 12px; width: auto; margin:0;" onclick="window.togglePlayPauseState()">⏸️ PAUSE MISSION</button>
+            <button class="btn-menu btn-exit" style="padding: 10px 15px; font-size: 12px; width: auto; margin:0;" onclick="window.triggerExitToHubMenu()">🚪 ABORT RUN</button>
+        </div>
+
+        <!-- 💬 REAL-TIME MULTIPLAYER TEXT CHAT HUD SYSTEM -->
+        <div id="gameChatConsoleHUD" style="display: none;">
+            <div id="chatMessageLog"></div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInputField" placeholder="Press 'Enter' to send tactical message..." maxlength="70" />
+                <button id="sendChatBtn" onclick="window.triggerSubmitLocalChatMessage()">SEND</button>
+            </div>
+        </div>
+        
+        <!-- 🚀 1. MAIN MENU SCREEN OVERLAY -->
+        <div id="mainMenuOverlay" class="central-menu-container">
+            <div class="menu-card">
+                <h1 class="glow-title">CONTRA STRIKE</h1>
+                <p class="menu-subtitle">COMMAND CENTRE INTERFACE v6.0</p>
+                
+                <!-- 🆔 NEW: COMMANDO USERNAME PROFILE FIELD -->
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>🆔 SET MY COMMANDO CODENAME:</label>
+                    <input type="text" id="playerNameInput" placeholder="Enter Codename..." value="Player_One" onchange="window.dispatchActiveProfileSync()" />
+                </div>
+
+                <!-- ⚙️ MISSION ENGAGEMENT DIFFICULTY -->
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>⚙️ SET MISSION ENGAGEMENT DIFFICULTY:</label>
+                    <select id="gameDifficultySelect" class="select-stage-input" style="border-color:#ff0055; color:#ff0055;">
+                        <option value="easy">🟩 RECRUIT TIER (EASY)</option>
+                        <option value="hard" selected>🟨 COMBAT OPERATION (HARD)</option>
+                        <option value="extreme">🟥 APOKALYPSE RAID (EXTREME)</option>
+                    </select>
+                </div>
+
+                <!-- 🎨 SKIN CUSTOMISATION DROP-DOWN -->
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>🎨 EQUIP COMMANDO SQUAD SKIN:</label>
+                    <select id="playerSkinSelect" class="select-stage-input" style="border-color:#00ffcc; color:#00ffcc;" onchange="window.dispatchActiveProfileSync()">
+                        <option value="#3b82f6" selected>🔵 CLASSIC COBALT (BLUE)</option>
+                        <option value="#22c55e">🟢 JUNGLE CAMO (GREEN)</option>
+                        <option value="#eab308">🟡 DESERT FOX (YELLOW)</option>
+                        <option value="#a855f7">🟣 PLASMA VORTEX (PURPLE)</option>
+                    </select>
+                </div>
+
+                <div class="menu-vertical-actions">
+                    <button class="btn-menu btn-start" onclick="window.triggerShowMissionSelectMenu()">📂 CAMPAIGN MISSIONS</button>
+                    <button class="btn-menu btn-resume" onclick="window.triggerConnectToMultiplayerPool()">📡 LINK MULTIPLAYER LOBBY</button>
+                    
+                    <!-- 🦊 NEW: METAMASK WALLET PREMIUM ACCESS TIER UNLOCK TRIGGER -->
+                    <button class="btn-menu btn-wallet" id="walletConnectBtn" onclick="window.linkCryptoWallet()">🦊 CONNECT METAMASK (PREMIUM)</button>
+                    
+                    <button class="btn-menu btn-suggestion" style="background:#475569; color:#fff;" onclick="window.triggerOpenSuggestionModal()">📝 ARSENAL SUGGESTIONS</button>
+                    <button class="btn-menu btn-exit" onclick="window.close()">🚪 EXIT APPLICATION</button>
+                </div>
+                <p class="controls-hint">🕹️ ENTER to Chat | ESC / Mouse HUD to Pause | A/D to Run | W/Space to Jump</p>
+            </div>
+        </div>
+
+        <!-- 📝 2. USER SUGGESTION FEEDBACK BOX OVERLAY -->
+        <div id="suggestionMenuOverlay" class="central-menu-container" style="display: none;">
+            <div class="menu-card border-amber">
+                <h2 class="glow-title title-amber">📝 SUGGESTION DECK</h2>
+                <p class="menu-subtitle text-amber">Request new arsenal gear, alien models, or mechanics mapping</p>
+                
+                <div class="form-group">
+                    <textarea id="suggestionTextArea" placeholder="Type what you want to add on this game here (Max 250 characters)..." maxlength="250" style="width:100%; height:120px; background:#020305; border:1px solid #ffaa00; border-radius:6px; color:#00ffcc; padding:12px; font-family:monospace; box-sizing:border-box; outline:none; resize:none;"></textarea>
+                </div>
+
+                <div class="menu-vertical-actions">
+                    <button class="btn-menu btn-resume" onclick="window.triggerSubmitUserFeedback()">📤 TRANSMIT SUGGESTION</button>
+                    <button class="btn-menu btn-exit" onclick="document.getElementById('suggestionMenuOverlay').style.display='none'; document.getElementById('mainMenuOverlay').style.display='flex';">⬅️ RETURN TO HUB</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📂 3. LEVEL BOX GRID SCREEN OVERLAY -->
+        <div id="missionMenuOverlay" class="central-menu-container" style="display: none;">
+            <div class="menu-card card-wide">
+                <h2 class="glow-title">MISSION DEPLOYMENT</h2>
+                <p class="menu-subtitle">SELECT AN UNLOCKED STRATEGIC THEATRE GRID</p>
+                
+                <div id="levelGridContainer" class="level-box-grid"></div>
+
+                <div class="menu-actions" style="margin-top: 25px;">
+                    <button class="btn-menu btn-exit" onclick="triggerReturnToMainMenuHub()">⬅️ BACK TO COMMAND CENTRE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ⏸️ 4. IN-MISSION PAUSE OVERLAY -->
+        <div id="pauseMenuOverlay" class="central-menu-container" style="display: none;">
+            <div class="menu-card border-amber">
+                <h2 class="glow-title title-amber">MISSION PAUSED</h2>
+                <p id="objectivePanel" class="menu-subtitle text-amber">Tactical operations suspended...</p>
+                
+                <div class="menu-vertical-actions">
+                    <button class="btn-menu btn-resume" onclick="togglePlayPauseState()">▶️ RESUME MISSION</button>
+                    <button class="btn-menu btn-exit" onclick="triggerExitToHubMenu()">🚪 ABORT RUN & RETURN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🚀 5. RESPAWN DEPLOYMENT CHK OVERLAY -->
+        <div id="respawnMenuOverlay" class="central-menu-container" style="display: none;">
+            <div class="menu-card border-amber">
+                <h2 class="glow-title title-amber">💥 SOLDIER DOWN</h2>
+                <p class="menu-subtitle text-amber">First casualty sustained. Checkpoint coordinates stored.</p>
+                <div class="menu-vertical-actions">
+                    <button class="btn-menu btn-resume" onclick="triggerLocalRespawnCheckpoint()">🚀 DEPLOY LAST LIFE (RESPAWN)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ☠️ 6. GAME OVER OVERLAY -->
+        <div id="gameOverMenuOverlay" class="central-menu-container" style="display: none;">
+            <div class="menu-card border-red">
+                <h2 class="glow-title title-red">💀 SQUAD ELIMINATED</h2>
+                <p class="menu-subtitle text-red">Killed twice. All deployment vital assets terminated.</p>
+                <div class="menu-vertical-actions">
+                    <button class="btn-menu btn-start" onclick="window.triggerShowMissionSelectMenuFromGameOver()">🎮 REDEPLOY TO THEATER</button>
+                    <button class="btn-menu btn-exit" onclick="window.triggerExitToHubMenuFromGameOver()">🚪 RETURN TO COMMAND HUB</button>
+                </div>
+            </div>
+        </div>
+
+            <!-- 🎬 DYNAMIC SINE FLOATING BOSS HP TRACKER BADGE -->
+        <div id="bossHealthPanel" style="position: absolute; bottom: 25px; right: 25px; background: rgba(6,8,16,0.85); border: 2px solid #ef4444; border-radius: 6px; padding: 15px; width: 340px; display: none; z-index: 90; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,0.6);">
+            <div id="bossNameLabel" style="color: #fff; font-size: 13px; font-weight: bold; margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase;">SCOUT VANGUARD</div>
+            <div style="width: 100%; height: 10px; background: #020305; border-radius: 2px; overflow: hidden; border: 1px solid #ef4444;">
+                <div id="bossBar" style="width: 100%; height: 100%; background: linear-gradient(to right, #ef4444, #ffaa00); transition: width 0.1s ease-out;"></div>
+            </div>
+        </div>
+
+        <!-- 🎨 LIVE CANVAS GAME DRAWING BUFFER -->
+        <canvas id="gameCanvas"></canvas>
+
+    </div>
+
+    <!-- 🚀 RUNTIME APPLICATION SCRIPTS CORE ASSETS -->
+    <script src="config.js"></script>
+    <script src="network.js"></script>
+    <script src="engine.js"></script>
+</body>
+</html>
